@@ -1,0 +1,23 @@
+name: VerticalSlabs
+version: '${version}'
+main: dev.vslabs.VerticalSlabsPlugin
+api-version: '26.3'
+description: A vertical version of every slab in the game.
+authors: [VerticalSlabs]
+
+commands:
+  verticalslab:
+    description: Open the vertical slab menu or give vertical slabs.
+    usage: /<command> [menu | give <player> <slab> [amount]]
+    aliases: [vslab, vslabs]
+
+permissions:
+  verticalslabs.give:
+    description: Allows /vslab give
+    default: op
+  verticalslabs.menu:
+    description: Allows /vslab menu
+    default: true
+  verticalslabs.menu.anygamemode:
+    description: Allows opening the menu outside creative mode
+    default: op

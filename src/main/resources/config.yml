@@ -1,0 +1,3 @@
+# If true, /vslab menu only works in creative mode
+# (players with verticalslabs.menu.anygamemode can always use it).
+menu-creative-only: true
