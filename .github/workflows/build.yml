@@ -30,15 +30,20 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon
 
-      - name: Upload jar
+      - name: Upload jar as artifact
         uses: actions/upload-artifact@v4
         with:
           name: VerticalSlabs
           path: build/libs/*.jar
           if-no-files-found: error
 
-      - name: Attach jar to GitHub release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      # Publishes the jar on the repo's Releases page so it downloads directly
+      # (no zip wrapper). Runs on pushes to main/master and on tags.
+      - name: Publish jar to a release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest-build' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'Latest build' }}
           files: build/libs/*.jar
+          prerelease: ${{ !startsWith(github.ref, 'refs/tags/') }}
